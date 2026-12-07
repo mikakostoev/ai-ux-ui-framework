@@ -3,7 +3,32 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Vibe Design — state-driven AI orchestration framework for the UX/UI design workflow",
+  "description": "Vibe Design — state-driven AI orchestration framework for the UX/UI design workflow: 12 stages, human approval gates, MCP server for AI agents",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "ux",
+    "ui",
+    "ux-design",
+    "design-workflow",
+    "state-machine",
+    "orchestration",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "sqlite",
+    "human-in-the-loop"
+  ],
+  "author": "mikakostoev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikakostoev/ai-ux-ui-framework.git"
+  },
+  "homepage": "https://github.com/mikakostoev/ai-ux-ui-framework#readme",
+  "bugs": {
+    "url": "https://github.com/mikakostoev/ai-ux-ui-framework/issues"
+  },
   "bin": {
     "vibe-design": "src/cli/index.mjs"
   },

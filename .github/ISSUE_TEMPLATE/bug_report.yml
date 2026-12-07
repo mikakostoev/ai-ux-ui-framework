@@ -1,0 +1,43 @@
+name: Bug report
+description: Something is broken or a guard does not hold
+title: "[bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. The project is state-driven — please include the
+        workflow state or the exact transition you observed.
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: e.g. 6b4369b or npm release 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "e.g. Node 22.13, Claude Code 2.x, macOS"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Steps to reproduce and expected vs actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: state
+    attributes:
+      label: Workflow state / error
+      description: Paste `workflow-state.json`, the state machine error, or `get_project_status` output.
+      render: json
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: CLI output or MCP server stderr, if relevant.
+      render: shell

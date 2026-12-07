@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement to the framework
+title: "[feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What limitation or friction does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should be added or changed?
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: New workflow stage or guard
+        - label: MCP tool / agent interface
+        - label: CLI or scaffolding
+        - label: Integrations (Claude Code / Codex / Pi)
+        - label: Documentation
