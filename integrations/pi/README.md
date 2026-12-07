@@ -1,8 +1,8 @@
 # Pi
 
-## Подключение
+## Connection
 
-Файл `.pi/mcp.json` в корне проекта (или `pi mcp add`):
+The `.pi/mcp.json` file in the project root (or `pi mcp add`):
 
 ```json
 {
@@ -18,7 +18,7 @@
 }
 ```
 
-Локальная разработка:
+Local development:
 
 ```json
 {
@@ -32,13 +32,14 @@
 }
 ```
 
-Быстрая проверка подключения: `pi mcp list` — сервер должен появиться со
-статусом connected и списком инструментов (`mcp__vibe-design__*`).
+Quick connection check: `pi mcp list` — the server should appear with
+status connected and a list of tools (`mcp__vibe-design__*`).
 
-## Сценарий
+## Scenario
 
-В сессии Pi: «Let's create a fitness application». Агент начинает с
-`get_project_status` и далее следует циклу: инструкции текущего этапа →
-выполнение → `complete_stage` → при `pending_approval` останавливается и
-спрашивает человека. Одобрение/отклонение проходит через те же инструменты
-только после явной инструкции человека; все переходы проверяет State Machine.
+In a Pi session: "Let's create a fitness application". The agent starts with
+`get_project_status` and then follows the loop: instructions for the current
+stage → execution → `complete_stage` → on `pending_approval` it stops and
+asks the human. Approval/rejection goes through the same tools only after an
+explicit instruction from the human; all transitions are checked by the State
+Machine.

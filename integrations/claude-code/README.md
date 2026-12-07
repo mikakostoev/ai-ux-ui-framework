@@ -1,15 +1,15 @@
 # Claude Code
 
-## Подключение
+## Connection
 
-Вариант A — команда (запишет конфиг в проект):
+Option A — command (writes the config to the project):
 
 ```bash
 cd <project>
 claude mcp add --scope project vibe-design -- npx -y vibe-design mcp
 ```
 
-Вариант B — файл `.mcp.json` в корне проекта:
+Option B — `.mcp.json` file in the project root:
 
 ```json
 {
@@ -22,7 +22,7 @@ claude mcp add --scope project vibe-design -- npx -y vibe-design mcp
 }
 ```
 
-Локальная разработка (пакет не опубликован) — укажите абсолютный путь:
+Local development (package not published) — use an absolute path:
 
 ```json
 {
@@ -35,18 +35,18 @@ claude mcp add --scope project vibe-design -- npx -y vibe-design mcp
 }
 ```
 
-Сервер запускается с cwd = корень проекта, поэтому framework читает
-workflow-файлы проекта и хранит состояние в `.state/workflow.db` проекта.
+The server starts with cwd = project root, so the framework reads
+the project's workflow files and stores state in the project's `.state/workflow.db`.
 
-## Сценарий
+## Scenario
 
-Пользователь открывает Claude Code в папке проекта и пишет:
+The user opens Claude Code in the project folder and writes:
 
 > Let's create a fitness application.
 
-Claude вызывает `get_project_status`, получает текущий этап (DISCOVER),
-загружает `get_stage_instructions`, выполняет этап и завершает его через
-`complete_stage`. Для гейтов с одобрением Claude останавливается и просит
-человека: «DISCOVER завершён — одобрить?». Только после явной инструкции
-человека агент вызывает `approve_stage`, и State Machine переводит workflow
-на следующий этап.
+Claude calls `get_project_status`, gets the current stage (DISCOVER),
+loads `get_stage_instructions`, executes the stage, and completes it via
+`complete_stage`. For gates with approval, Claude stops and asks
+the human: "DISCOVER is complete — approve?". Only after an explicit
+instruction from the human does the agent call `approve_stage`, and the
+State Machine moves the workflow to the next stage.

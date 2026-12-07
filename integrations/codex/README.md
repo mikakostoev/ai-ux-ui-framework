@@ -1,8 +1,8 @@
 # OpenAI Codex
 
-## Подключение
+## Connection
 
-Codex хранит MCP-серверы в глобальном конфиге `~/.codex/config.toml`:
+Codex stores MCP servers in the global config `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.vibe-design]
@@ -11,7 +11,7 @@ args = ["-y", "vibe-design", "mcp"]
 env = { "VIBE_DESIGN_WORKSPACE" = "/absolute/path/to/your/project" }
 ```
 
-Локальная разработка:
+Local development:
 
 ```toml
 [mcp_servers.vibe-design]
@@ -20,13 +20,13 @@ args = ["/absolute/path/to/AI-Driven_UXUI_Framework/src/mcp/server.mjs"]
 env = { "VIBE_DESIGN_WORKSPACE" = "/absolute/path/to/your/project" }
 ```
 
-Codex не гарантирует cwd = проект, поэтому путь к проекту задаётся явно
-через `VIBE_DESIGN_WORKSPACE`. Если переменная не задана, сервер использует
-свой cwd, а workflow-файлы берёт из бандла пакета.
+Codex does not guarantee cwd = project, so the project path is set explicitly
+via `VIBE_DESIGN_WORKSPACE`. If the variable is not set, the server uses
+its own cwd and takes workflow files from the package bundle.
 
-## Сценарий
+## Scenario
 
-В Codex: «Let's create a fitness application». Агент ведёт процесс через
-инструменты `vibe-design` (статус → инструкции этапа → выполнение →
-`complete_stage`). Этапы с гейтом останавливаются на `pending_approval` —
-агент сообщает человеку и ждёт явного одобрения перед `approve_stage`.
+In Codex: "Let's create a fitness application". The agent drives the process
+through the `vibe-design` tools (status → stage instructions → execution →
+`complete_stage`). Stages with a gate stop at `pending_approval` — the agent
+tells the human and waits for explicit approval before `approve_stage`.
