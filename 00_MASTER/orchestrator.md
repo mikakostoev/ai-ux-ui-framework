@@ -18,8 +18,12 @@ it only coordinates. The sequence is enforced technically, not by promises.
 | `00_MASTER/global-rules.md` | Binding general rules of operation |
 | `00_MASTER/workflow-state.json` | Exported snapshot of the current state (mirror of the database) |
 | `src/state-machine.mjs` | State machine — technically enforces the sequence and transitions |
+| `src/framework.mjs` | Service layer: the only entry point to the framework for all interfaces |
+| `src/mcp/server.mjs` | **MCP server** — the interface between the framework and AI agents (Claude Code, Codex, Pi) |
 | `src/orchestrator.mjs` | CLI controller: dynamic stage-prompt loading, human approval interface |
 | `src/db.mjs` | SQLite database: state, outputs, approvals, decisions, history |
+| `src/cli/index.mjs` | `vibe-design` CLI: project init, maintenance, MCP bootstrap |
+| `integrations/` | Agent platform configs: `claude-code/`, `codex/`, `pi/` |
 | `01_DESIGN_PROCESS/*.md` | Stage prompts, PHASE 01 (loaded dynamically) |
 | `02_QUALITY_ITERATION/*.md` | Stage prompts, PHASE 02 (loaded dynamically) |
 | `03_PROJECT_DATA/project-brief.md` | Product context |
@@ -45,6 +49,27 @@ it only coordinates. The sequence is enforced technically, not by promises.
 10. Human Review
 11. Improve
 12. Validate
+
+## AGENT INTERFACE (MCP)
+
+The framework is exposed to AI agents through the Vibe Design MCP server.
+The agent thinks and designs; the framework controls the process.
+
+Interaction loop:
+
+1. Agent calls `get_project_status`
+2. Framework returns the current state
+3. Agent loads the stage contract via `get_stage_instructions`
+4. Agent executes the stage and produces deliverables
+5. Agent passes the result via `complete_stage` (exit criteria confirmed)
+6. State Machine validates the transition and saves the output to the database
+7. State Machine records completion and `pending_approval` for gated stages
+8. After human approval (`approve_stage`) the next stage begins
+
+Agents NEVER edit `workflow-state.json` or the `.state/` database directly.
+Every state change goes through the MCP tools and the state machine guards.
+The approval tools are human decisions — the agent calls them only when the
+human explicitly instructed to approve or reject.
 
 ## EXECUTION RULES
 

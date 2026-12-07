@@ -5,6 +5,7 @@
 // - Provides the human approval interface (approve / reject / validate-fail).
 import { resolve, join } from 'node:path';
 import { readFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { openDb } from './db.mjs';
 import * as sm from './state-machine.mjs';
 
@@ -74,7 +75,8 @@ function banner(s) {
   console.log(`next_action:        ${s.next_action}`);
 }
 
-const [,, cmd, ...rest] = process.argv;
+export function runCli(argv) {
+const [cmd, ...rest] = argv;
 const db = openDb(DB_PATH);
 sm.initDb(db, nowIso());
 
@@ -177,4 +179,10 @@ switch (cmd) {
   default:
     console.log(USAGE);
     break;
+  }
+}
+
+// Run as a CLI when executed directly; importable as a module otherwise.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  runCli(process.argv.slice(2));
 }

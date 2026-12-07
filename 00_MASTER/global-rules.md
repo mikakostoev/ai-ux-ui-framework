@@ -74,7 +74,24 @@ Every stage prompt defines the fixed contract:
 - `COMPLETED` — outputs saved to the database; approval may be pending (`pending_approval: true`).
 - Phase `COMPLETE` with `current_stage: null` — the workflow is finished.
 
-## 10. CLI Reference (the only way to change state)
+## 10. Interfaces (the only ways to change state)
+
+MCP tools (for AI agents — Claude Code, Codex, Pi):
+
+```
+get_project_status        # current state
+get_framework_rules       # binding rules
+get_stage_instructions    # stage contract of the current (or given) stage
+start_stage               # guarded start of the current stage
+complete_stage            # save output, check exit criteria (guarded)
+approve_stage             # HUMAN decision (guarded)
+reject_stage              # HUMAN decision with feedback (guarded)
+validate_fail             # HUMAN decision: VALIDATE → IMPROVE (guarded)
+get_history               # transition history
+get_stage_outputs         # saved stage outputs
+```
+
+CLI (for humans and scripts):
 
 ```
 node src/orchestrator.mjs state                              # current state
@@ -87,7 +104,12 @@ node src/orchestrator.mjs reject --stage <STAGE> --feedback "..."
 node src/orchestrator.mjs validate-fail --reason "..."
 node src/orchestrator.mjs history                            # transition history
 node src/orchestrator.mjs outputs [--stage <STAGE>]          # saved stage outputs
+node src/cli/index.mjs init [dir]                            # scaffold the framework into a project
+node src/cli/index.mjs mcp                                   # run the MCP server
 ```
+
+Agents must never edit `00_MASTER/workflow-state.json` or `.state/` directly:
+the JSON is an exported mirror, and the database is only written by the state machine.
 
 ## 11. Language
 
