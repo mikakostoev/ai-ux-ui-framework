@@ -1,6 +1,13 @@
 {
-  "currentStage": null,
-  "completedStages": [],
-  "status": "idle",
-  "updatedAt": null
+  "framework": "AI-Driven UX/UI",
+  "current_phase": "DESIGN_PROCESS",
+  "current_stage": "DISCOVER",
+  "status": "IDLE",
+  "completed_stages": [],
+  "pending_approval": false,
+  "approved_decisions": [],
+  "next_stage": "DEFINE",
+  "next_action": "Load stage prompt 01_DESIGN_PROCESS/01_discover.md and run `node src/orchestrator.mjs start --stage DISCOVER`",
+  "iteration": 0,
+  "updated_at": "2026-12-07T16:45:03Z"
 }

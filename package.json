@@ -1,0 +1,16 @@
+{
+  "name": "ai-driven-uxui-framework",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "State-driven AI orchestration framework for the UX/UI design workflow",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "orchestrator": "node src/orchestrator.mjs",
+    "state": "node src/orchestrator.mjs state",
+    "next": "node src/orchestrator.mjs next",
+    "test": "node --test test/*.test.mjs"
+  }
+}
