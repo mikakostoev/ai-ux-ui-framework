@@ -42,6 +42,7 @@ server.registerTool(
     description:
       'Return the current workflow state: phase, active stage, status, completed stages, pending approval, next action, iteration.',
     inputSchema: z.object({}),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async () => {
     const s = framework.status();
@@ -57,6 +58,7 @@ server.registerTool(
   {
     description: 'Return the binding global rules of the framework (state discipline, approval, artifacts).',
     inputSchema: z.object({}),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async () => {
     const rules = framework.readWorkflowFile('00_MASTER/global-rules.md');
@@ -70,6 +72,7 @@ server.registerTool(
     description:
       'Load the stage prompt (contract: INPUT, INSTRUCTIONS, OUTPUT, EXIT CRITERIA, HANDOFF). Defaults to the current active stage. Viewing is not executing.',
     inputSchema: z.object({ stage: z.string().optional().describe('Stage id; defaults to the current active stage') }),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ stage }) => {
     const s = framework.status();
@@ -95,6 +98,7 @@ server.registerTool(
     description:
       'Start the current active stage. Rejected by the state machine if the stage is not current, the previous stage is not completed, approval is pending, or a hard guard applies.',
     inputSchema: z.object({ stage: z.string().describe('Stage id; must be the current active stage') }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   },
   async ({ stage }) => {
     const res = framework.startStage(stage);
@@ -116,6 +120,7 @@ server.registerTool(
       output: z.string().describe('Full text of the stage deliverables (summary of all OUTPUT fields)'),
       exit_criteria_confirmed: z.boolean().describe('true only if every EXIT CRITERION of the stage prompt is satisfied'),
     }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   },
   async ({ stage, output, exit_criteria_confirmed }) => {
     const res = framework.completeStage({ stage, output, exitCriteriaChecked: exit_criteria_confirmed === true });
@@ -137,6 +142,7 @@ server.registerTool(
   {
     description:
       'HUMAN DECISION. Approve the completed stage and advance the workflow. Call only when the human explicitly instructed approval. The state machine rejects this call if no approval is pending.',
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     inputSchema: z.object({
       stage: z.string().describe('Stage id awaiting approval'),
       note: z.string().optional().describe('Optional human note'),
@@ -157,6 +163,7 @@ server.registerTool(
   {
     description:
       'HUMAN DECISION. Reject the completed stage with actionable feedback; the stage is reworked and iteration increases. Call only when the human explicitly instructed rejection.',
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     inputSchema: z.object({
       stage: z.string().describe('Stage id awaiting approval'),
       feedback: z.string().describe('Actionable items to fix'),
@@ -178,6 +185,7 @@ server.registerTool(
     description:
       'HUMAN DECISION after a FAIL validation report. The only allowed backward transition: VALIDATE → IMPROVE (iteration + 1).',
     inputSchema: z.object({ reason: z.string().describe('Why validation failed') }),
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
   },
   async ({ reason }) => {
     const res = framework.failValidate({ reason });
@@ -196,6 +204,7 @@ server.registerTool(
   {
     description: 'Return the transition history of the workflow from the database.',
     inputSchema: z.object({ limit: z.number().int().min(1).max(200).optional().describe('Number of recent events (default 25)') }),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ limit }) => {
     const rows = framework.history(limit ?? 25);
@@ -212,6 +221,7 @@ server.registerTool(
   {
     description: 'Return previously saved stage outputs from the database (inputs for later stages).',
     inputSchema: z.object({ stage: z.string().optional().describe('Filter by stage id') }),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   async ({ stage }) => {
     const rows = framework.outputs(stage);
